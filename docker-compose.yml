@@ -12,6 +12,9 @@ services:
       - POSTGRESQL_USERNAME=rel
       - POSTGRESQL_PASSWORD=rel
       - POSTGRESQL_DATABASE=rel_test
+      # wait for the replica to apply each write, so tests can read it right away
+      - POSTGRESQL_SYNCHRONOUS_COMMIT_MODE=remote_apply
+      - POSTGRESQL_NUM_SYNCHRONOUS_REPLICAS=1
       - ALLOW_EMPTY_PASSWORD=yes
   postgresql-slave:
     image: docker.io/bitnamilegacy/postgresql:16
