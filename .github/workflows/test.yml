@@ -6,6 +6,9 @@ on:
   pull_request:
     branches: [ main ]
 
+permissions:
+  contents: read
+
 jobs:
   postgresql:
     name: PostgreSQL
@@ -15,18 +18,18 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Go 1.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.21
+          go-version: 1.26
       - name: Setup PostgreSQL
-        uses: harmon758/postgresql-action@v1
+        uses: harmon758/postgresql-action@0be19fa37850b22cb4c9bbf28a03abbf44abd863 # v1.0.0
         with:
           postgresql version: ${{ matrix.postgres }}
           postgresql db: rel_test
           postgresql user: rel
           postgresql password: rel
       - name: Check out code into the Go module directory
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Test
         env:
           POSTGRESQL_DATABASE: postgres://rel:rel@localhost/rel_test
@@ -42,7 +45,7 @@ jobs:
           go test -race -p 1 -coverprofile=coverage.txt -covermode=atomic ./...
         if: matrix.postgres == 13
       - name: Codecov
-        uses: codecov/codecov-action@v7
+        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5 # v7.1.1
         if: matrix.postgres == 13
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
@@ -52,11 +55,11 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Set up Go 1.x
-        uses: actions/setup-go@v5
+        uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7.1.0
         with:
-          go-version: 1.21
+          go-version: 1.26
       - name: Check out code into the Go module directory
-        uses: actions/checkout@v7
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - name: Start posgresql containers
         run: docker compose -f "docker-compose.yml" up -d --build
       - name: Test
